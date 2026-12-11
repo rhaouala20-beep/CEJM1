@@ -1,0 +1,67 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Révi’CEJM</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#146c78"><link rel="apple-touch-icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:700px;padding:12px;background:#fbf7ee;color:#243033;font:16px/1.5 system-ui,sans-serif}h1,h2,h3{color:#146c78;line-height:1.2}
+.card,details{display:block;background:#fff;border-radius:16px;padding:12px;margin:10px 0;border-top:5px solid var(--c,#e8772e)}
+button{font:inherit;border-radius:12px;border:2px solid #146c78;background:#fff;color:#243033;padding:11px;cursor:pointer}
+.rep{display:block;width:100%;margin:6px 0;text-align:left}.rep.ok{background:#2f9e44;border-color:#2f9e44;color:#fff}.rep.ko{background:#d62828;border-color:#d62828;color:#fff}
+.tabs{display:flex;gap:6px;overflow-x:auto}.nav{white-space:nowrap}.nav.on{background:#146c78;color:#fff}
+.bar{height:14px;background:#e9e1d0;border-radius:9px}.bar i{display:block;height:100%;background:#e8772e;border-radius:9px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}td{border:1px solid #cdd;padding:5px}tr:first-child{background:#e3f0f1;font-weight:700}svg{width:100%;height:auto}.fc{width:100%;min-height:110px;margin:6px 0}footer{text-align:center;font-size:13px;margin:25px 0}
+</style></head><body><main id="app"></main>
+<details><summary>📲 Installer l’appli</summary><p><b>Android (Chrome)</b> : menu ⋮ puis « Ajouter à l’écran d’accueil » ou « Installer l’application ».</p><p><b>iPhone (Safari)</b> : bouton Partager puis « Sur l’écran d’accueil ».</p></details>
+<footer>Révisions BTS · [nom du lycée] · [ville]</footer>
+<script>
+const DATA=[{theme:"L’entreprise et son environnement",couleur:"#146c78",chap:[{id:"c5",titre:"Chapitre 5 · Finalités et performances",
+intro:"Une entreprise rassemble des moyens pour poursuivre un but. Ce but oriente ses choix sur la durée. Elle agit au milieu d’acteurs qui ont chacun leurs attentes. Elle vérifie ses résultats grâce à des indicateurs. L’enjeu est de réussir sur les plans économique, social et sociétal.",
+cours:[
+{t:"Finalités et objectifs",f:["box",["Finalité : la raison d’être","Objectifs : les moyens, mesurables","Résultats obtenus"]],h:"<div class='tw'><table><tr><td>Finalité</td><td>Elle vise</td></tr><tr><td>Économique</td><td>Servir les clients, dégager un profit</td></tr><tr><td>Sociale</td><td>Répondre aux attentes des salariés</td></tr><tr><td>Sociétale</td><td>Être utile à la collectivité</td></tr></table></div><p>Pour Drucker, l’essentiel est de créer une clientèle et de la faire grandir.</p>"},
+{t:"La RSE",f:["box",["Économique","Social","Environnemental"]],h:"<p>La RSE est la démarche volontaire par laquelle l’entreprise contribue au développement durable. Exemples : achats locaux, formation, tri des déchets.</p>"},
+{t:"Les parties prenantes",f:["box",["Primaires : actionnaires, salariés","Primaires : clients, fournisseurs","Secondaires : État, médias"]],h:"<p>Selon Freeman, ce sont les acteurs qui influencent les objectifs de l’organisation ou en subissent les effets. Démarche : identifier, cartographier, dialoguer.</p><div class='tw'><table><tr><td>Acteur</td><td>Attente</td></tr><tr><td>Salarié</td><td>Salaire juste, bonnes conditions</td></tr><tr><td>Actionnaire</td><td>Rentabilité</td></tr><tr><td>Client</td><td>Qualité, prix, délai, sécurité</td></tr><tr><td>Fournisseur</td><td>Débouchés, relation durable</td></tr><tr><td>Syndicat</td><td>Défense des salariés</td></tr><tr><td>État</td><td>Respect des lois, développement</td></tr></table></div>"},
+{t:"La performance",f:["box",["Efficacité : atteindre l’objectif","Efficience : économiser les moyens","Performance globale"]],h:"<p>On compare les résultats aux objectifs, on repère les écarts puis on les corrige.</p><div class='tw'><table><tr><td>Indicateurs</td><td>Exemples</td></tr><tr><td>Économiques</td><td>Chiffre d’affaires, résultat net</td></tr><tr><td>Commerciaux</td><td>Part de marché, notoriété</td></tr><tr><td>Sociaux</td><td>Absentéisme, rotation du personnel</td></tr><tr><td>Environnementaux</td><td>Recyclage, énergie</td></tr></table></div>"},
+{t:"Les tableaux de bord",f:["box",["Axe clients","Axe résultats financiers","Axe processus internes","Axe apprentissage organisationnel"]],h:"<p>Un tableau de bord réunit des indicateurs pour décider. Kaplan et Norton ont conçu le tableau de bord prospectif (TBP) à quatre axes, financiers et non financiers.</p>"}],
+retenir:["La finalité donne le cap, l’objectif le rend mesurable.","La RSE a trois piliers.","Les parties prenantes primaires conditionnent la survie.","Efficacité et efficience sont différentes.","Le TBP pilote la stratégie sur quatre axes."],
+cas:{t:"Cas : Vélonde, atelier de vélos reconditionnés (entreprise fictive)",f:["bar",[["CA N-1",800],["CA N",920]]],docs:[
+"Vélonde veut gagner de l’argent, former des jeunes sans diplôme et réduire les déchets de son territoire. Objectif de l’année N : 900 000 € de chiffre d’affaires.",
+[["Indicateur","N-1","N"],["Chiffre d’affaires (€)","800 000","920 000"],["Résultat net (€)","40 000","36 800"],["Effectif moyen","16","18"],["Départs","2","4"],["Pièces recyclées","60 %","72 %"]],
+"Les salariés se plaignent des cadences. La mairie soutient le projet. Les actionnaires s’inquiètent de la marge. Un fournisseur demande un contrat de longue durée."],
+q:[["Identifiez les trois types de finalités. (3 points)","<p>Économique : gagner de l’argent. Sociale : accepter aussi la formation interne des jeunes recrutés. Sociétale : insertion sur le territoire et réduction des déchets.</p>"],
+["Évaluez la performance économique et sociale. (4 points)","<p>CA : (920 000 − 800 000) / 800 000 = +15 %. Objectif dépassé de 20 000 € : efficacité. Taux de résultat net : 5 % puis 4 %, en recul. Départs / effectif moyen : 12,5 % puis 22,2 % : la situation sociale se dégrade. Conclusion : agir sur les cadences et les coûts.</p>"],
+["Classez les parties prenantes et indiquez leurs attentes. (3 points)","<p>Primaires : salariés (cadences supportables), actionnaires (rentabilité), fournisseur (relation durable). Secondaire : la mairie (retombées locales).</p>"]]},
+qcm:[
+["La finalité d’une entreprise est :",["Sa raison d’être à long terme","Son budget annuel","Un indicateur","Son statut juridique"],0,"Elle donne l’orientation générale."],
+["Pour Drucker, l’entreprise doit avant tout :",["Verser des dividendes","Créer une clientèle","Réduire l’effectif","Payer moins d’impôts"],1,"La clientèle est au cœur de sa pensée."],
+["Un objectif doit être :",["Secret","Général","Précis et mesurable","Définitif"],2,"On peut alors le suivre et le communiquer."],
+["Quel élément relève du pilier environnemental ?",["Formation","Égalité femmes-hommes","Fidélisation","Baisse des gaz à effet de serre"],3,"Les autres sont sociaux ou économiques."],
+["Quelle partie prenante est secondaire ?",["Les clients","Les salariés","Les médias","Les actionnaires"],2,"Ils influencent sans conditionner directement la survie."],
+["L’efficience consiste à :",["Atteindre l’objectif à tout prix","Obtenir le résultat avec le moins de ressources","Vendre plus cher","Recruter"],1,"Elle rapporte le résultat aux moyens."],
+["Quel indicateur est social ?",["Part de marché","Résultat net","Consommation d’énergie","Absentéisme"],3,"Il concerne les salariés."],
+["Le TBP comporte :",["Quatre axes","Deux axes","Trois piliers financiers","Un seul indicateur"],0,"Clients, finances, processus, apprentissage."]],
+vf:[["La RSE est une démarche volontaire.",true,"Vrai : elle va au-delà des obligations."],["Efficacité et efficience sont synonymes.",false,"Faux : la première vise le but, la seconde économise les moyens."],["Le fournisseur est une partie prenante primaire.",true,"Vrai : il a un lien productif avec l’entreprise."],["Le TBP ne contient que des indicateurs financiers.",false,"Faux : il en mêle de financiers et de non financiers."],["Une entreprise ne peut avoir qu’une finalité.",false,"Faux : elle peut en poursuivre plusieurs."]],
+fc:[["Finalité","Raison d’être qui oriente l’entreprise."],["Objectif","Résultat précis à atteindre pour servir la finalité."],["Partie prenante","Acteur qui agit sur l’entreprise ou en subit l’action."],["RSE","Contribution volontaire au développement durable."],["Performance","Capacité à atteindre ses objectifs avec des moyens maîtrisés."],["Tableau de bord","Synthèse d’indicateurs pour aider à décider."]]
+}]}];
+
+const app=document.getElementById('app'),KEY='revicejm';let P={};try{P=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const add=(p,t,c,h)=>p.appendChild(el(t,c,h));
+const table=r=>'<div class="tw"><table>'+r.map(l=>'<tr>'+l.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table></div>';
+const tx=(x,y,s,f='#243033')=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="13" fill="${f}">${s}</text>`;
+function fig(f){const[t,d]=f,C=['#146c78','#e8772e'];let s='';
+if(t=='box')d.forEach((v,i)=>{const y=i*38;s+=`<rect x="20" y="${y+3}" width="280" height="32" rx="10" fill="${C[i%2]}"/>`+tx(160,y+24,v,'#fff')});
+if(t=='bar'){const m=Math.max(...d.map(a=>a[1]));d.forEach((a,i)=>{const h=a[1]/m*90,x=40+i*140;s+=`<rect x="${x}" y="${110-h}" width="90" height="${h}" rx="6" fill="${C[i%2]}"/>`+tx(x+45,105-h,a[1]+' k€')+tx(x+45,130,a[0])})}
+return `<svg viewBox="0 0 320 ${t=='bar'?140:d.length*38}" role="img" aria-label="Illustration">${s}</svg>`}
+const all=()=>DATA.flatMap(t=>t.chap);const done=id=>{const p=P[id]||{};return p.qcm&&p.vf&&p.fc};
+function mark(id,k){(P[id]=P[id]||{})[k]=1;save()}
+function home(){app.innerHTML='<h1>CEJM · BTS 1ère année</h1>';const n=all().filter(c=>done(c.id)).length,N=all().length;add(app,'p','',`${n} chapitre(s) validé(s) sur ${N}`);add(app,'div','bar',`<i style="width:${n/N*100}%"></i>`);
+DATA.forEach(t=>{add(app,'h2','',t.theme);t.chap.forEach(c=>{const b=add(app,'button','card nav',`<b>${c.titre}</b><br>${done(c.id)?'✅ Validé':'À réviser'}`);b.style.cssText=`--c:${t.couleur};width:100%;white-space:normal`;b.onclick=()=>chapter(c)})})}
+function quiz(z,c,key,list){let n=0,s=0;const score=el('h3');list.forEach(q=>{const b=add(z,'div','card q',`<p><b>${q[0]}</b></p>`);const ex=el('p');q[1].forEach((o,i)=>{const x=add(b,'button','rep',o);x.onclick=()=>{if(b.dataset.fait)return;b.dataset.fait=1;const r=b.querySelectorAll('.rep');r[q[2]].classList.add('ok');if(i==q[2])s++;else x.classList.add('ko');ex.innerHTML=(i==q[2]?'✔ ':'✘ ')+q[3];if(++n==list.length){score.textContent=`Score : ${s} / ${n}`;mark(c.id,key)}}});b.appendChild(ex)});z.appendChild(score)}
+const VIEWS={
+'Cours':(z,c)=>{add(z,'p','',c.intro);c.cours.forEach(s=>add(z,'div','card',`<h3>${s.t}</h3>${fig(s.f)}${s.h}`));add(z,'div','card','<h3>À retenir</h3><ul>'+c.retenir.map(x=>`<li>${x}</li>`).join('')+'</ul>')},
+'Cas BTS':(z,c)=>{const k=c.cas;add(z,'div','card',`<h3>${k.t}</h3>${fig(k.f)}`);k.docs.forEach((d,i)=>add(z,'div','card',`<h3>Document ${i+1}</h3>${Array.isArray(d)?table(d):'<p>'+d+'</p>'}`));k.q.forEach((q,i)=>add(z,'div','card',`<p><b>${i+1}. ${q[0]}</b></p><details><summary>Voir la correction</summary>${q[1]}</details>`))},
+'QCM':(z,c)=>quiz(z,c,'qcm',c.qcm),
+'Vrai / Faux':(z,c)=>quiz(z,c,'vf',c.vf.map(v=>[v[0],['Vrai','Faux'],v[1]?0:1,v[2]])),
+'Flashcards':(z,c)=>{const seen=new Set;c.fc.forEach((f,i)=>{const b=add(z,'button','fc',`<b>${f[0]}</b>`);let r=0;b.onclick=()=>{r=!r;b.innerHTML=r?f[1]:`<b>${f[0]}</b>`;seen.add(i);if(seen.size==c.fc.length)mark(c.id,'fc')}})}};
+function chapter(c){app.innerHTML='';add(app,'button','nav','← Accueil').onclick=home;add(app,'h2','',c.titre);const T=add(app,'div','tabs'),z=add(app,'div');
+Object.keys(VIEWS).forEach((n,i)=>{const b=add(T,'button','nav tab',n);b.onclick=()=>{T.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x==b));z.innerHTML='';VIEWS[n](z,c)};if(!i)b.click()})}
+home();if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>
