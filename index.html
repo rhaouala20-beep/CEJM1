@@ -1,67 +1,134 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Révi’CEJM</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#146c78"><link rel="apple-touch-icon" href="icon-192.png">
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f6e7a">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<title>Révi’CEJM</title>
 <style>
-*{box-sizing:border-box}body{margin:0 auto;max-width:700px;padding:12px;background:#fbf7ee;color:#243033;font:16px/1.5 system-ui,sans-serif}h1,h2,h3{color:#146c78;line-height:1.2}
-.card,details{display:block;background:#fff;border-radius:16px;padding:12px;margin:10px 0;border-top:5px solid var(--c,#e8772e)}
-button{font:inherit;border-radius:12px;border:2px solid #146c78;background:#fff;color:#243033;padding:11px;cursor:pointer}
-.rep{display:block;width:100%;margin:6px 0;text-align:left}.rep.ok{background:#2f9e44;border-color:#2f9e44;color:#fff}.rep.ko{background:#d62828;border-color:#d62828;color:#fff}
-.tabs{display:flex;gap:6px;overflow-x:auto}.nav{white-space:nowrap}.nav.on{background:#146c78;color:#fff}
-.bar{height:14px;background:#e9e1d0;border-radius:9px}.bar i{display:block;height:100%;background:#e8772e;border-radius:9px}
-.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}td{border:1px solid #cdd;padding:5px}tr:first-child{background:#e3f0f1;font-weight:700}svg{width:100%;height:auto}.fc{width:100%;min-height:110px;margin:6px 0}footer{text-align:center;font-size:13px;margin:25px 0}
-</style></head><body><main id="app"></main>
-<details><summary>📲 Installer l’appli</summary><p><b>Android (Chrome)</b> : menu ⋮ puis « Ajouter à l’écran d’accueil » ou « Installer l’application ».</p><p><b>iPhone (Safari)</b> : bouton Partager puis « Sur l’écran d’accueil ».</p></details>
-<footer>Révisions BTS · [nom du lycée] · [ville]</footer>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#fbf6ea;color:#26323a}
+main{max-width:640px;margin:auto;padding:14px 12px 20px}
+h1{font-size:22px;margin:.3em 0}h2{font-size:18px;margin:18px 0 4px}h3{font-size:17px;margin:0 0 6px;color:#0f6e7a}h4{margin:0 0 6px}
+p{margin:.4em 0}ul,ol{padding-left:20px;margin:.4em 0}
+.card{background:#fff;border-radius:16px;padding:14px;margin:12px 0;box-shadow:0 1px 4px #0002;overflow-wrap:anywhere}
+.key{border:2px solid #e8710a;background:#fff4e6}
+.rule{background:#e3f2f4;border-left:5px solid #0f6e7a;border-radius:10px;padding:8px 10px;margin:8px 0}
+.tw{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{border:1px solid #cfd8dc;padding:5px 6px;text-align:left;vertical-align:top}
+th{background:#0f6e7a;color:#fff}
+svg{width:100%;height:auto;display:block;margin:8px 0}
+svg text{font-family:system-ui,sans-serif}
+button{font:inherit;cursor:pointer}
+.nav,.tab,.rev,.chap,.ans,.fc{border:2px solid #0f6e7a;border-radius:14px;background:#fff;color:#26323a;padding:12px 14px;min-height:48px}
+.nav{background:#0f6e7a;color:#fff;margin-bottom:6px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+.tab{flex:0 0 auto;border-color:#e8710a}.tab.on{background:#e8710a;color:#fff}
+.rev{background:#e8710a;border-color:#e8710a;color:#fff;margin-top:6px}
+.chap{display:block;width:100%;text-align:left;margin:8px 0;border-width:3px}
+.chap .ico{font-size:26px;margin-right:8px}.chap small{display:block;color:#555}
+.ans{display:block;width:100%;text-align:left;margin:8px 0}
+.ans.ok{background-color:#2f9e44;border-color:#2f9e44;color:#fff}
+.ans.ko{background-color:#d62828;border-color:#d62828;color:#fff}
+.exp,.corr{background:#fff4e6;border-radius:10px;padding:8px 10px;margin-top:6px}
+.fc{display:block;width:100%;margin:8px 0;min-height:84px;text-align:center;background:#0f6e7a;color:#fff;font-weight:700}
+.fc.flip{background:#fff4e6;color:#26323a;font-weight:400;border-color:#e8710a}
+.bar{height:12px;background:#e6dfcf;border-radius:8px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:#e8710a}
+summary{font-weight:700;cursor:pointer;min-height:32px}
+footer{text-align:center;color:#555;font-size:14px;padding:16px 0 28px}
+</style></head><body>
+<main id="app"></main>
+<footer>Révisions BTS · Tertiaires · 67</footer>
 <script>
-const DATA=[{theme:"L’entreprise et son environnement",couleur:"#146c78",chap:[{id:"c5",titre:"Chapitre 5 · Finalités et performances",
-intro:"Une entreprise rassemble des moyens pour poursuivre un but. Ce but oriente ses choix sur la durée. Elle agit au milieu d’acteurs qui ont chacun leurs attentes. Elle vérifie ses résultats grâce à des indicateurs. L’enjeu est de réussir sur les plans économique, social et sociétal.",
-cours:[
-{t:"Finalités et objectifs",f:["box",["Finalité : la raison d’être","Objectifs : les moyens, mesurables","Résultats obtenus"]],h:"<div class='tw'><table><tr><td>Finalité</td><td>Elle vise</td></tr><tr><td>Économique</td><td>Servir les clients, dégager un profit</td></tr><tr><td>Sociale</td><td>Répondre aux attentes des salariés</td></tr><tr><td>Sociétale</td><td>Être utile à la collectivité</td></tr></table></div><p>Pour Drucker, l’essentiel est de créer une clientèle et de la faire grandir.</p>"},
-{t:"La RSE",f:["box",["Économique","Social","Environnemental"]],h:"<p>La RSE est la démarche volontaire par laquelle l’entreprise contribue au développement durable. Exemples : achats locaux, formation, tri des déchets.</p>"},
-{t:"Les parties prenantes",f:["box",["Primaires : actionnaires, salariés","Primaires : clients, fournisseurs","Secondaires : État, médias"]],h:"<p>Selon Freeman, ce sont les acteurs qui influencent les objectifs de l’organisation ou en subissent les effets. Démarche : identifier, cartographier, dialoguer.</p><div class='tw'><table><tr><td>Acteur</td><td>Attente</td></tr><tr><td>Salarié</td><td>Salaire juste, bonnes conditions</td></tr><tr><td>Actionnaire</td><td>Rentabilité</td></tr><tr><td>Client</td><td>Qualité, prix, délai, sécurité</td></tr><tr><td>Fournisseur</td><td>Débouchés, relation durable</td></tr><tr><td>Syndicat</td><td>Défense des salariés</td></tr><tr><td>État</td><td>Respect des lois, développement</td></tr></table></div>"},
-{t:"La performance",f:["box",["Efficacité : atteindre l’objectif","Efficience : économiser les moyens","Performance globale"]],h:"<p>On compare les résultats aux objectifs, on repère les écarts puis on les corrige.</p><div class='tw'><table><tr><td>Indicateurs</td><td>Exemples</td></tr><tr><td>Économiques</td><td>Chiffre d’affaires, résultat net</td></tr><tr><td>Commerciaux</td><td>Part de marché, notoriété</td></tr><tr><td>Sociaux</td><td>Absentéisme, rotation du personnel</td></tr><tr><td>Environnementaux</td><td>Recyclage, énergie</td></tr></table></div>"},
-{t:"Les tableaux de bord",f:["box",["Axe clients","Axe résultats financiers","Axe processus internes","Axe apprentissage organisationnel"]],h:"<p>Un tableau de bord réunit des indicateurs pour décider. Kaplan et Norton ont conçu le tableau de bord prospectif (TBP) à quatre axes, financiers et non financiers.</p>"}],
-retenir:["La finalité donne le cap, l’objectif le rend mesurable.","La RSE a trois piliers.","Les parties prenantes primaires conditionnent la survie.","Efficacité et efficience sont différentes.","Le TBP pilote la stratégie sur quatre axes."],
-cas:{t:"Cas : Vélonde, atelier de vélos reconditionnés (entreprise fictive)",f:["bar",[["CA N-1",800],["CA N",920]]],docs:[
-"Vélonde veut gagner de l’argent, former des jeunes sans diplôme et réduire les déchets de son territoire. Objectif de l’année N : 900 000 € de chiffre d’affaires.",
-[["Indicateur","N-1","N"],["Chiffre d’affaires (€)","800 000","920 000"],["Résultat net (€)","40 000","36 800"],["Effectif moyen","16","18"],["Départs","2","4"],["Pièces recyclées","60 %","72 %"]],
-"Les salariés se plaignent des cadences. La mairie soutient le projet. Les actionnaires s’inquiètent de la marge. Un fournisseur demande un contrat de longue durée."],
-q:[["Identifiez les trois types de finalités. (3 points)","<p>Économique : gagner de l’argent. Sociale : accepter aussi la formation interne des jeunes recrutés. Sociétale : insertion sur le territoire et réduction des déchets.</p>"],
-["Évaluez la performance économique et sociale. (4 points)","<p>CA : (920 000 − 800 000) / 800 000 = +15 %. Objectif dépassé de 20 000 € : efficacité. Taux de résultat net : 5 % puis 4 %, en recul. Départs / effectif moyen : 12,5 % puis 22,2 % : la situation sociale se dégrade. Conclusion : agir sur les cadences et les coûts.</p>"],
-["Classez les parties prenantes et indiquez leurs attentes. (3 points)","<p>Primaires : salariés (cadences supportables), actionnaires (rentabilité), fournisseur (relation durable). Secondaire : la mairie (retombées locales).</p>"]]},
+/* ============ DONNÉES : ajouter un chapitre = ajouter un objet dans ch ============ */
+const DATA={name:"Révi’CEJM",subject:"Culture économique, juridique et managériale",level:"BTS tertiaires",
+themes:[{id:"vie",n:"Création et vie de l’entreprise",c:"#0f6e7a"}],
+ch:[{id:"creation",th:"vie",ico:"🚀",t:"De la création à la pérennité de l’entreprise",
+intro:"Créer une entreprise est un parcours en plusieurs temps : on part d’une idée, on teste le marché, on rédige un dossier de projet, on réunit l’argent nécessaire, on cherche des aides, on choisit une forme juridique, puis on déclare officiellement l’activité. Ce parcours relève de la démarche entrepreneuriale, portée par l’intuition, la créativité et la prise de risque. Mais lancer l’entreprise ne suffit pas : il faut ensuite la gérer pour qu’elle dure. C’est le rôle de la démarche managériale, qui organise les ressources et suit les résultats. Les deux logiques sont complémentaires : innover pour se démarquer, gérer pour rester rentable.",
+sec:[
+{t:"1. Les sept étapes de la création",s:{k:"flow",a:"Les étapes de la création",d:["1. Trouver une idée","2. Étudier le marché","3. Monter un business plan","4. Chercher des financements","5. Trouver des aides","6. Choisir un statut juridique","7. Réaliser les formalités"]},
+h:`<p>Les étapes se suivent en général dans cet ordre, mais certaines se mènent en parallèle.</p><div class="rule">Une idée n’est pas encore un projet : il faut décrire le produit ou le service (utilité, usage, performance) et imaginer le fonctionnement de l’entreprise.</div>`},
+{t:"2. Étude de marché et business plan",s:{k:"cols",a:"Ce que révèle l’étude de marché",d:[["Acheteurs","besoins"],["Demande","potentielle"],["Concurrents","repérés"]]},
+h:`<div class="tw"><table><tr><th></th><th>Objectif</th><th>Résultat</th></tr><tr><td>Étude de marché</td><td>connaître le marché, ses tendances, ses acheteurs</td><td>hypothèses de CA et de parts de marché</td></tr><tr><td>Business plan</td><td>présenter le projet dans un dossier</td><td>projet, créateurs, concept, étude économique, plan d’action</td></tr></table></div><div class="rule">Part de marché (%) = CA de l’entreprise ÷ CA total du marché × 100</div>`},
+{t:"3. Financements et aides",s:{k:"cols",a:"Quatre sources de financement",d:[["Apports","créateurs"],["Levée","externes"],["Prêt","bancaire"],["Crowdfunding","en ligne"]]},
+h:`<p>Un projet combine souvent plusieurs sources : <b>fonds propres</b> (apports des créateurs), <b>levée de fonds</b> (apports d’investisseurs), <b>prêts bancaires</b> et <b>financement participatif</b> via une plateforme Internet.</p><p>L’État et les collectivités proposent aussi des <b>aides</b> : aides financières, allègements fiscaux, exonérations de charges sociales, locaux mis à disposition.</p>`},
+{t:"4. Statut juridique et formalités",s:{k:"flow",a:"Du choix du statut à l’immatriculation",d:["Choisir le statut juridique","Déposer le dossier au CFE","Le CFE transmet aux organismes","Immatriculation obtenue"]},
+h:`<p>Le statut a des <b>conséquences fiscales et sociales</b> : on le choisit selon l’activité, le nombre d’associés et les caractéristiques du projet.</p><p>Le <b>CFE</b> (centre de formalités des entreprises) est l’interlocuteur unique : il centralise les pièces et les envoie aux administrations concernées.</p>`},
+{t:"5. Entrepreneur ou manager ?",s:{k:"cols",a:"Deux démarches",d:[["Entrepreneuriale","intuition","innovation","prise de risque"],["Managériale","gérer","les ressources","atteindre objectifs"]]},
+h:`<div class="tw"><table><tr><th></th><th>Entrepreneuriale</th><th>Managériale</th></tr><tr><td>But</td><td>créer ou reprendre une entreprise</td><td>développer et faire durer l’entreprise</td></tr><tr><td>Qualités</td><td>vision, créativité, risque</td><td>gestion optimale des ressources</td></tr></table></div><p>Le manager <b>fixe des objectifs, définit les moyens, anime les équipes, contrôle les résultats</b>. L’économiste Schumpeter décrit l’entrepreneur comme un visionnaire qui innove pour saisir de nouvelles opportunités.</p>`},
+{t:"6. Deux démarches complémentaires",s:{k:"flow",a:"De l’idée à la pérennité",d:["Idée, intuition, innovation","L’entreprise grandit","L’entrepreneur devient manager","Rentabilité et pérennité"]},
+h:`<p>Avec la croissance, l’entrepreneur doit souvent endosser le rôle de manager. Pour être compétitive, l’entreprise doit provoquer le changement (innover, trouver de nouveaux débouchés) <b>tout en</b> gérant ses ressources pour être rentable et dégager un profit.</p>`}],
+ret:["Sept étapes : idée, étude de marché, business plan, financements, aides, statut juridique, formalités.","L’étude de marché permet d’estimer la demande, de repérer les concurrents et de fixer des hypothèses de CA.","Financement : fonds propres, levée de fonds, prêt bancaire, crowdfunding ; les aides s’y ajoutent.","Le statut a des conséquences fiscales et sociales ; le CFE est l’interlocuteur unique des formalités.","Démarche entrepreneuriale (innover, risquer) et managériale (gérer, contrôler) sont complémentaires."],
+cas:{org:"Les Ateliers Marguerite (entreprise fictive) : projet de savonnerie artisanale à Colmar, porté par deux associés, Camille et Hugo, qui veulent vendre des savons solides sans emballage plastique.",
+docs:[
+{t:"Document 1 – Dossier de projet",h:`<p>Idée décrite, étude de marché terminée : marché local estimé à <b>1 500 k€</b> par an, 3 concurrents, clientèle surtout âgée de 25 à 45 ans. Hypothèse de chiffre d’affaires de la 1re année : <b>60 k€</b>. Restent à faire : choisir le statut (SARL ou SAS), obtenir le prêt et la subvention, déclarer l’activité.</p>`},
+{t:"Document 2 – Plan de financement initial (en €)",s:{k:"bars",a:"Ressources en k€",d:[["Créateurs",12],["Prêt",15],["Crowd.",5],["Subv.",3]]},
+h:`<div class="tw"><table><tr><th>Besoins</th><th>€</th><th>Ressources</th><th>€</th></tr><tr><td>Matériel</td><td>18 000</td><td>Apports des créateurs</td><td>12 000</td></tr><tr><td>Stock initial</td><td>4 000</td><td>Prêt bancaire</td><td>15 000</td></tr><tr><td>Aménagement</td><td>8 000</td><td>Financement participatif</td><td>5 000</td></tr><tr><td>Trésorerie de départ</td><td>5 000</td><td>Subvention régionale</td><td>3 000</td></tr><tr><th>Total</th><th>35 000</th><th>Total</th><th>35 000</th></tr></table></div>`},
+{t:"Document 3 – Extrait d’entretien",h:`<p><b>Camille</b> : « Je lance une nouvelle gamme au printemps, c’est un pari, mais je sens que le marché est prêt. »</p><p><b>Hugo</b> : « Moi, je fixe les objectifs de ventes, je planifie la production et je compare chaque mois les résultats avec nos prévisions. »</p>`}],
+qs:[
+{p:3,q:"Identifiez les étapes de création déjà franchies et celles qui restent à accomplir.",c:`<p>Franchies : idée, étude de marché, plan de financement (business plan chiffré).</p><p>À faire : choisir le statut juridique, obtenir le prêt et la subvention (financements et aides), réaliser les formalités auprès du CFE pour l’immatriculation.</p>`},
+{p:2,q:"Calculez la part de marché visée la première année.",c:`<p>Part de marché = 60 ÷ 1 500 × 100 = <b>4 %</b>.</p>`},
+{p:3,q:"Vérifiez l’équilibre du plan de financement et calculez la part des apports des créateurs.",c:`<p>Besoins : 18 000 + 4 000 + 8 000 + 5 000 = 35 000 €. Ressources : 12 000 + 15 000 + 5 000 + 3 000 = 35 000 €. Le plan est <b>équilibré</b>.</p><p>Apports des créateurs : 12 000 ÷ 35 000 × 100 ≈ <b>34,3 %</b> du financement.</p>`},
+{p:4,q:"Classez les ressources du plan : fonds propres, prêt, financement participatif, aide. Quelle source d’investisseurs externes est absente ?",c:`<p>Fonds propres : apports des créateurs. Dette : prêt bancaire. Financement participatif : 5 000 € via une plateforme Internet. Aide publique : subvention régionale.</p><p>Absente : la <b>levée de fonds</b> (apports d’investisseurs).</p>`},
+{p:4,q:"Distinguez la démarche de Camille et celle de Hugo en vous appuyant sur le document 3.",c:`<p>Camille : démarche <b>entrepreneuriale</b> (intuition, innovation avec une nouvelle gamme, prise de risque).</p><p>Hugo : démarche <b>managériale</b> (fixer des objectifs, planifier les moyens, contrôler les résultats par rapport aux prévisions).</p>`},
+{p:4,q:"Expliquez pourquoi le choix du statut est important et quel est le rôle du CFE. Pourquoi ces deux démarches sont-elles complémentaires ?",c:`<p>Le statut (SARL ou SAS par exemple) a des conséquences fiscales et sociales ; on le choisit selon l’activité et le nombre d’associés (ici 2).</p><p>Le CFE est l’interlocuteur unique : il centralise le dossier et le transmet aux organismes.</p><p>Complémentarité : innover (Camille) pour se démarquer, gérer (Hugo) pour être rentable et durer.</p>`}]},
 qcm:[
-["La finalité d’une entreprise est :",["Sa raison d’être à long terme","Son budget annuel","Un indicateur","Son statut juridique"],0,"Elle donne l’orientation générale."],
-["Pour Drucker, l’entreprise doit avant tout :",["Verser des dividendes","Créer une clientèle","Réduire l’effectif","Payer moins d’impôts"],1,"La clientèle est au cœur de sa pensée."],
-["Un objectif doit être :",["Secret","Général","Précis et mesurable","Définitif"],2,"On peut alors le suivre et le communiquer."],
-["Quel élément relève du pilier environnemental ?",["Formation","Égalité femmes-hommes","Fidélisation","Baisse des gaz à effet de serre"],3,"Les autres sont sociaux ou économiques."],
-["Quelle partie prenante est secondaire ?",["Les clients","Les salariés","Les médias","Les actionnaires"],2,"Ils influencent sans conditionner directement la survie."],
-["L’efficience consiste à :",["Atteindre l’objectif à tout prix","Obtenir le résultat avec le moins de ressources","Vendre plus cher","Recruter"],1,"Elle rapporte le résultat aux moyens."],
-["Quel indicateur est social ?",["Part de marché","Résultat net","Consommation d’énergie","Absentéisme"],3,"Il concerne les salariés."],
-["Le TBP comporte :",["Quatre axes","Deux axes","Trois piliers financiers","Un seul indicateur"],0,"Clients, finances, processus, apprentissage."]],
-vf:[["La RSE est une démarche volontaire.",true,"Vrai : elle va au-delà des obligations."],["Efficacité et efficience sont synonymes.",false,"Faux : la première vise le but, la seconde économise les moyens."],["Le fournisseur est une partie prenante primaire.",true,"Vrai : il a un lien productif avec l’entreprise."],["Le TBP ne contient que des indicateurs financiers.",false,"Faux : il en mêle de financiers et de non financiers."],["Une entreprise ne peut avoir qu’une finalité.",false,"Faux : elle peut en poursuivre plusieurs."]],
-fc:[["Finalité","Raison d’être qui oriente l’entreprise."],["Objectif","Résultat précis à atteindre pour servir la finalité."],["Partie prenante","Acteur qui agit sur l’entreprise ou en subit l’action."],["RSE","Contribution volontaire au développement durable."],["Performance","Capacité à atteindre ses objectifs avec des moyens maîtrisés."],["Tableau de bord","Synthèse d’indicateurs pour aider à décider."]]
-}]}];
+{q:"Toute création d’entreprise commence par :",o:["une étude de marché","un business plan","une idée à approfondir","une immatriculation"],a:2,e:"Tout part d’une idée, à préciser (utilité, usage, performance)."},
+{q:"L’étude de marché permet notamment :",o:["de choisir le statut","d’estimer la demande et de repérer les concurrents","d’obtenir l’immatriculation","de lever des fonds"],a:1,e:"Elle fait connaître acheteurs, besoins, demande potentielle et concurrents."},
+{q:"Un business plan est :",o:["un dossier présentant le projet","une aide publique","un statut juridique","un prêt bancaire"],a:0,e:"Il décrit le projet, les créateurs, l’étude économique et le plan d’action."},
+{q:"Les apports des créateurs constituent :",o:["une levée de fonds","un prêt bancaire","du financement participatif","des fonds propres"],a:3,e:"Les apports de départ des créateurs sont les fonds propres."},
+{q:"Des investisseurs extérieurs apportent des capitaux : c’est :",o:["un apport des créateurs","une levée de fonds","une subvention","un prêt bancaire"],a:1,e:"La levée de fonds correspond aux apports d’investisseurs."},
+{q:"Le CFE est :",o:["un organisme de prêt","un statut juridique","un type de subvention","un interlocuteur unique pour les formalités"],a:3,e:"Il centralise les pièces du dossier et les transmet aux administrations."},
+{q:"Le choix du statut juridique est important car :",o:["il a des conséquences fiscales et sociales","il fixe le prix de vente","il remplace le business plan","il dispense d’immatriculation"],a:0,e:"Statut, fiscalité et protection sociale sont liés."},
+{q:"Pour Schumpeter, l’entrepreneur est :",o:["un gestionnaire prudent","un contrôleur de résultats","un salarié exécutant","un visionnaire qui innove et saisit les opportunités"],a:3,e:"Il est doté d’intuition et innove pour saisir de nouvelles opportunités."},
+{q:"Une mission du manager est de :",o:["fixer des objectifs et contrôler les résultats","créer seulement l’idée","prendre un maximum de risques","remplacer le CFE"],a:0,e:"Il fixe objectifs et moyens, anime les équipes et contrôle."},
+{q:"Pour être compétitive, l’entreprise doit :",o:["se limiter à gérer ses ressources","seulement innover","innover tout en gérant ses ressources de façon optimale","éviter tout changement"],a:2,e:"Innovation et gestion optimale sont complémentaires."}],
+vf:[
+{q:"L’étude de marché aide à fixer des hypothèses de CA et de parts de marché.",a:true,e:"C’est l’un de ses objectifs."},
+{q:"Le business plan se limite à l’étude de marché.",a:false,e:"Il contient aussi la présentation des créateurs et du concept et le plan d’action."},
+{q:"Un projet peut combiner plusieurs sources de financement.",a:true,e:"Fonds propres, levée de fonds, prêts, crowdfunding."},
+{q:"Les aides à la création sont uniquement des aides financières.",a:false,e:"Elles incluent allègements fiscaux, exonérations de charges et locaux."},
+{q:"Le statut juridique n’a aucun effet fiscal ou social.",a:false,e:"Il a des conséquences fiscales et sociales."},
+{q:"Le CFE centralise le dossier et le transmet aux organismes concernés.",a:true,e:"C’est l’interlocuteur unique."},
+{q:"La démarche entrepreneuriale repose sur l’intuition, la créativité et la prise de risque.",a:true,e:"Elle part d’une idée pour créer ou reprendre une entreprise."},
+{q:"Après la création, l’entrepreneur n’a jamais besoin d’être manager.",a:false,e:"La croissance l’oblige souvent à endosser ce rôle."}],
+fc:[["Business plan","Dossier qui présente le projet : concept, créateurs, étude économique, plan d’action."],["Étude de marché","Analyse des acheteurs, de leurs besoins, de la demande et des concurrents."],["Fonds propres","Capitaux de départ apportés par les créateurs."],["Levée de fonds","Apports d’investisseurs extérieurs à l’entreprise."],["Financement participatif","Collecte de petites sommes auprès du public via une plateforme Internet."],["CFE","Centre de formalités des entreprises : guichet unique pour déclarer l’activité."],["Démarche entrepreneuriale","Créer ou reprendre une entreprise à partir d’une idée, par intuition et prise de risque."],["Démarche managériale","Gérer au mieux les ressources pour développer l’entreprise et la faire durer."]]}]};
 
-const app=document.getElementById('app'),KEY='revicejm';let P={};try{P=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
-const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
-const add=(p,t,c,h)=>p.appendChild(el(t,c,h));
-const table=r=>'<div class="tw"><table>'+r.map(l=>'<tr>'+l.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table></div>';
-const tx=(x,y,s,f='#243033')=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="13" fill="${f}">${s}</text>`;
-function fig(f){const[t,d]=f,C=['#146c78','#e8772e'];let s='';
-if(t=='box')d.forEach((v,i)=>{const y=i*38;s+=`<rect x="20" y="${y+3}" width="280" height="32" rx="10" fill="${C[i%2]}"/>`+tx(160,y+24,v,'#fff')});
-if(t=='bar'){const m=Math.max(...d.map(a=>a[1]));d.forEach((a,i)=>{const h=a[1]/m*90,x=40+i*140;s+=`<rect x="${x}" y="${110-h}" width="90" height="${h}" rx="6" fill="${C[i%2]}"/>`+tx(x+45,105-h,a[1]+' k€')+tx(x+45,130,a[0])})}
-return `<svg viewBox="0 0 320 ${t=='bar'?140:d.length*38}" role="img" aria-label="Illustration">${s}</svg>`}
-const all=()=>DATA.flatMap(t=>t.chap);const done=id=>{const p=P[id]||{};return p.qcm&&p.vf&&p.fc};
-function mark(id,k){(P[id]=P[id]||{})[k]=1;save()}
-function home(){app.innerHTML='<h1>CEJM · BTS 1ère année</h1>';const n=all().filter(c=>done(c.id)).length,N=all().length;add(app,'p','',`${n} chapitre(s) validé(s) sur ${N}`);add(app,'div','bar',`<i style="width:${n/N*100}%"></i>`);
-DATA.forEach(t=>{add(app,'h2','',t.theme);t.chap.forEach(c=>{const b=add(app,'button','card nav',`<b>${c.titre}</b><br>${done(c.id)?'✅ Validé':'À réviser'}`);b.style.cssText=`--c:${t.couleur};width:100%;white-space:normal`;b.onclick=()=>chapter(c)})})}
-function quiz(z,c,key,list){let n=0,s=0;const score=el('h3');list.forEach(q=>{const b=add(z,'div','card q',`<p><b>${q[0]}</b></p>`);const ex=el('p');q[1].forEach((o,i)=>{const x=add(b,'button','rep',o);x.onclick=()=>{if(b.dataset.fait)return;b.dataset.fait=1;const r=b.querySelectorAll('.rep');r[q[2]].classList.add('ok');if(i==q[2])s++;else x.classList.add('ko');ex.innerHTML=(i==q[2]?'✔ ':'✘ ')+q[3];if(++n==list.length){score.textContent=`Score : ${s} / ${n}`;mark(c.id,key)}}});b.appendChild(ex)});z.appendChild(score)}
-const VIEWS={
-'Cours':(z,c)=>{add(z,'p','',c.intro);c.cours.forEach(s=>add(z,'div','card',`<h3>${s.t}</h3>${fig(s.f)}${s.h}`));add(z,'div','card','<h3>À retenir</h3><ul>'+c.retenir.map(x=>`<li>${x}</li>`).join('')+'</ul>')},
-'Cas BTS':(z,c)=>{const k=c.cas;add(z,'div','card',`<h3>${k.t}</h3>${fig(k.f)}`);k.docs.forEach((d,i)=>add(z,'div','card',`<h3>Document ${i+1}</h3>${Array.isArray(d)?table(d):'<p>'+d+'</p>'}`));k.q.forEach((q,i)=>add(z,'div','card',`<p><b>${i+1}. ${q[0]}</b></p><details><summary>Voir la correction</summary>${q[1]}</details>`))},
-'QCM':(z,c)=>quiz(z,c,'qcm',c.qcm),
-'Vrai / Faux':(z,c)=>quiz(z,c,'vf',c.vf.map(v=>[v[0],['Vrai','Faux'],v[1]?0:1,v[2]])),
-'Flashcards':(z,c)=>{const seen=new Set;c.fc.forEach((f,i)=>{const b=add(z,'button','fc',`<b>${f[0]}</b>`);let r=0;b.onclick=()=>{r=!r;b.innerHTML=r?f[1]:`<b>${f[0]}</b>`;seen.add(i);if(seen.size==c.fc.length)mark(c.id,'fc')}})}};
-function chapter(c){app.innerHTML='';add(app,'button','nav','← Accueil').onclick=home;add(app,'h2','',c.titre);const T=add(app,'div','tabs'),z=add(app,'div');
-Object.keys(VIEWS).forEach((n,i)=>{const b=add(T,'button','nav tab',n);b.onclick=()=>{T.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x==b));z.innerHTML='';VIEWS[n](z,c)};if(!i)b.click()})}
-home();if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+/* ============ MOTEUR GÉNÉRIQUE ============ */
+const K="revi-cejm-v1",$=s=>document.querySelector(s),TABS=[["cours","Cours"],["cas","Cas BTS"],["qcm","QCM"],["vf","Vrai / Faux"],["fc","Flashcards"]];
+let st={};try{st=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+const got=(c,k)=>(st[c.id]||{})[k],isDone=c=>["qcm","vf","fc"].every(k=>got(c,k));
+let cur=null,Q={},RES={},SEEN=new Set();
+function svg(s,c){const T=(x,y,t,f,z)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${z}" fill="${f}">${t}</text>`;let o="",H=100;
+ if(s.k=="flow"){H=s.d.length*52;s.d.forEach((t,i)=>{const y=i*52+4;o+=`<rect x="20" y="${y}" width="280" height="34" rx="10" fill="${c}"/>`+T(160,y+22,t,"#fff",13);if(i<s.d.length-1)o+=`<path d="M160 ${y+36}v11m-5-5l5 5l5-5" stroke="#e8710a" stroke-width="2.5" fill="none"/>`})}
+ else if(s.k=="cols"){const n=s.d.length,w=312/n;s.d.forEach((r,i)=>{const x=4+i*w;o+=`<rect x="${x+2}" y="4" width="${w-4}" height="92" rx="10" fill="#fff" stroke="${c}" stroke-width="2"/><rect x="${x+2}" y="4" width="${w-4}" height="28" rx="10" fill="${c}"/>`+T(x+w/2,23,r[0],"#fff",n>3?10:12)+r.slice(1).map((l,j)=>T(x+w/2,56+j*18,l,"#26323a",n>3?10:12)).join("")})}
+ else{H=140;const m=Math.max(...s.d.map(d=>d[1])),w=300/s.d.length;s.d.forEach((d,i)=>{const h=d[1]/m*80,x=10+i*w;o+=`<rect x="${x+8}" y="${108-h}" width="${w-16}" height="${h}" rx="6" fill="${i==s.d.length-1?"#e8710a":c}"/>`+T(x+w/2,102-h,d[1],"#26323a",13)+T(x+w/2,128,d[0],"#26323a",12)})}
+ return `<svg viewBox="0 0 320 ${H}" role="img" aria-label="${s.a||""}">${o}</svg>`}
+function quiz(items,k){Q[k]=items;RES[k]={n:0,s:0};return items.map((it,i)=>`<div class="card q" data-k="${k}" data-i="${i}"><p><b>${i+1}.</b> ${it.q}</p>${it.o.map((x,j)=>`<button class="ans" data-j="${j}">${x}</button>`).join("")}<div class="exp" hidden>${it.e}</div></div>`).join("")+`<div class="card" id="sc"></div>`}
+const R={
+cours:(c,col)=>`<div class="card"><p>${c.intro}</p></div>`+c.sec.map(s=>`<div class="card"><h3>${s.t}</h3>${svg(s.s,col)}${s.h}</div>`).join("")+`<div class="card key"><h3>À retenir</h3><ol>${c.ret.map(x=>`<li>${x}</li>`).join("")}</ol></div>`,
+cas:(c,col)=>`<div class="card"><h3>Organisation</h3><p>${c.cas.org}</p></div>`+c.cas.docs.map(d=>`<div class="card"><h4>${d.t}</h4>${d.s?svg(d.s,col):""}${d.h}</div>`).join("")+c.cas.qs.map((q,i)=>`<div class="card"><p><b>Question ${i+1} (${q.p} points)</b><br>${q.q}</p><button class="rev">Voir la correction</button><div class="corr" hidden>${q.c}</div></div>`).join(""),
+qcm:c=>quiz(c.qcm,"qcm"),
+vf:c=>quiz(c.vf.map(x=>({q:x.q,o:["Vrai","Faux"],a:x.a?0:1,e:x.e})),"vf"),
+fc:c=>{SEEN=new Set();return `<p>Touchez une carte pour la retourner.</p>`+c.fc.map((f,i)=>`<button class="fc" data-i="${i}">${f[0]}</button>`).join("")+`<div class="card" id="sc"></div>`}};
+function home(){cur=null;const n=DATA.ch.filter(isDone).length,p=Math.round(100*n/DATA.ch.length);
+ $("#app").innerHTML=`<h1>${DATA.name}</h1><p>${DATA.subject} · ${DATA.level}</p><div class="card"><b>Progression : ${n} / ${DATA.ch.length} chapitre(s) validé(s)</b><div class="bar"><i style="width:${p}%"></i></div></div>`+DATA.themes.map(t=>`<h2 style="color:${t.c}">${t.n}</h2>`+DATA.ch.filter(c=>c.th==t.id).map(c=>`<button class="chap" data-id="${c.id}" style="border-color:${t.c}"><span class="ico">${c.ico}</span><b>${c.t}</b><small>${isDone(c)?"✅ Validé":"À réviser (QCM, Vrai / Faux, Flashcards)"}</small></button>`).join("")).join("")+`<details class="card"><summary>📲 Installer l’appli sur ton téléphone</summary><p><b>Android (Chrome)</b> : menu ⋮ puis « Installer l’application » ou « Ajouter à l’écran d’accueil ».</p><p><b>iPhone (Safari)</b> : bouton Partager ⬆ puis « Sur l’écran d’accueil ».</p></details>`}
+function openCh(id){cur=DATA.ch.find(c=>c.id==id);show("cours")}
+function show(t){const c=cur,col=DATA.themes.find(x=>x.id==c.th).c;
+ $("#app").innerHTML=`<button class="nav">← Chapitres</button><h1 style="color:${col}">${c.t}</h1><div class="tabs">`+TABS.map(([k,l])=>`<button class="tab${k==t?" on":""}" data-t="${k}">${l}</button>`).join("")+`</div>`+R[t](c,col);window.scrollTo(0,0)}
+function finish(k){const r=RES[k],n=Q[k]?Q[k].length:DATA.ch.length;(st[cur.id]=st[cur.id]||{})[k]={s:r?r.s:n};save();
+ $("#sc").innerHTML=`<b>${r?`Score : ${r.s} / ${n}`:"Cartes toutes vues"}</b>`+(isDone(cur)?`<p>🎉 Chapitre validé !</p>`:"")}
+function answer(b){const q=b.closest(".q");if(q.dataset.d)return;q.dataset.d=1;
+ const k=q.dataset.k,it=Q[k][+q.dataset.i],bs=q.querySelectorAll(".ans"),j=+b.dataset.j,r=RES[k];
+ bs[it.a].classList.add("ok");if(j!=it.a)b.classList.add("ko");
+ q.querySelector(".exp").hidden=false;r.n++;if(j==it.a)r.s++;if(r.n==Q[k].length)finish(k)}
+function flip(b){const f=cur.fc[+b.dataset.i];b.classList.toggle("flip");b.textContent=b.classList.contains("flip")?f[1]:f[0];
+ SEEN.add(b.dataset.i);if(SEEN.size==cur.fc.length){RES.fc=null;finish("fc")}}
+$("#app").onclick=e=>{const b=e.target.closest("button");if(!b)return;const l=b.classList;
+ if(l.contains("chap"))openCh(b.dataset.id);else if(l.contains("nav"))home();else if(l.contains("tab"))show(b.dataset.t);
+ else if(l.contains("ans"))answer(b);else if(l.contains("rev")){const d=b.nextElementSibling;d.hidden=!d.hidden}else if(l.contains("fc"))flip(b)};
+home();
+if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js");
 </script></body></html>
